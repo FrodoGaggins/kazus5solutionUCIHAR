@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}Регистрация — GaitID{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto card p-6 sm:p-8 space-y-6">
+  <div class="space-y-1">
+    <h1 class="text-2xl font-bold text-slate-900">Създаване на акаунт</h1>
+    <p class="text-sm text-slate-600">Регистрирайте се за достъп до таблото за идентификация.</p>
+  </div>
+
+  <form
+    id="register-form"
+    method="POST"
+    action="{{ url_for('auth.register') }}"
+    class="space-y-4"
+    novalidate
+  >
+    {% if csrf_token is defined %}
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+    {% endif %}
+
+    <div>
+      <label for="register-username" class="form-label">Потребителско име</label>
+      <input
+        id="register-username"
+        name="username"
+        type="text"
+        required
+        autocomplete="username"
+        value="{{ form_data.username if form_data is defined and form_data.username else '' }}"
+        class="form-input"
+      />
+      <p class="field-error hidden" data-error-for="register-username"></p>
+    </div>
+
+    <div>
+      <label for="register-email" class="form-label">Имейл</label>
+      <input
+        id="register-email"
+        name="email"
+        type="email"
+        required
+        autocomplete="email"
+        value="{{ form_data.email if form_data is defined and form_data.email else '' }}"
+        class="form-input"
+      />
+      <p class="field-error hidden" data-error-for="register-email"></p>
+    </div>
+
+    <div>
+      <label for="register-password" class="form-label">Парола</label>
+      <input
+        id="register-password"
+        name="password"
+        type="password"
+        required
+        autocomplete="new-password"
+        class="form-input"
+      />
+      <p class="field-error hidden" data-error-for="register-password"></p>
+    </div>
+
+    <div>
+      <label for="register-password-confirm" class="form-label">Потвърждение на паролата</label>
+      <input
+        id="register-password-confirm"
+        name="password_confirm"
+        type="password"
+        required
+        autocomplete="new-password"
+        class="form-input"
+      />
+      <p class="field-error hidden" data-error-for="register-password-confirm"></p>
+    </div>
+
+    <div id="auth-form-error" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-sm text-rose-800" role="alert"></div>
+
+    <button type="submit" id="register-submit" class="btn-primary w-full">
+      Регистрация
+    </button>
+  </form>
+
+  <p class="text-sm text-slate-600 text-center">
+    Вече имате акаунт?
+    <a href="{{ url_for('auth.login') }}" class="font-medium text-brand-700 hover:underline">
+      Вход
+    </a>
+  </p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script type="module">
+  import { initAuthForms } from "{{ url_for('static', filename='js/auth.js') }}";
+  initAuthForms();
+</script>
+{% endblock %}

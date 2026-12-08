@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Вход — GaitID{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto card p-6 sm:p-8 space-y-6">
+  <div class="space-y-1">
+    <h1 class="text-2xl font-bold text-slate-900">Вход в системата</h1>
+    <p class="text-sm text-slate-600">Въведете данните за вашия акаунт.</p>
+  </div>
+
+  <form
+    id="login-form"
+    method="POST"
+    action="{{ url_for('auth.login') }}"
+    class="space-y-4"
+    novalidate
+  >
+    {% if csrf_token is defined %}
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+    {% endif %}
+
+    <div>
+      <label for="login-identifier" class="form-label">Имейл или потребителско име</label>
+      <input
+        id="login-identifier"
+        name="identifier"
+        type="text"
+        required
+        autocomplete="username"
+        value="{{ form_data.identifier if form_data is defined and form_data.identifier else '' }}"
+        class="form-input"
+      />
+      <p class="field-error hidden" data-error-for="login-identifier"></p>
+    </div>
+
+    <div>
+      <label for="login-password" class="form-label">Парола</label>
+      <input
+        id="login-password"
+        name="password"
+        type="password"
+        required
+        autocomplete="current-password"
+        class="form-input"
+      />
+      <p class="field-error hidden" data-error-for="login-password"></p>
+    </div>
+
+    <div id="auth-form-error" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-sm text-rose-800" role="alert"></div>
+
+    <button type="submit" id="login-submit" class="btn-primary w-full">
+      Вход
+    </button>
+  </form>
+
+  <p class="text-sm text-slate-600 text-center">
+    Нямате акаунт?
+    <a href="{{ url_for('auth.register') }}" class="font-medium text-brand-700 hover:underline">
+      Регистрация
+    </a>
+  </p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script type="module">
+  import { initAuthForms } from "{{ url_for('static', filename='js/auth.js') }}";
+  initAuthForms();
+</script>
+{% endblock %}

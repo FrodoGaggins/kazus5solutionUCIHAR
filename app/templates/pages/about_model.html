@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}За модела — GaitID{% endblock %}
+
+{% block content %}
+<section class="space-y-6">
+  <div class="card space-y-2">
+    <h1 class="text-2xl sm:text-3xl font-bold text-slate-900">За модела и системата</h1>
+    <p class="text-sm sm:text-base text-slate-600">
+      Техническа информация за задачата по идентификация на походка, входните данни, механизма за непознат потребител и ограниченията на прототипа.
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <article class="card space-y-2">
+      <h2 class="text-lg font-semibold text-slate-900">1. Задача и датасет</h2>
+      <p class="text-sm text-slate-600">
+        Многокласова идентификация на 30 участници от набора UCI Human Activity Recognition Using Smartphones. Обучението използва прозорци от ходене, качване и слизане по стълби.
+      </p>
+    </article>
+
+    <article class="card space-y-2">
+      <h2 class="text-lg font-semibold text-slate-900">2. Сензорни канали и входове/изходи</h2>
+      <p class="text-sm text-slate-600">
+        Входът е прозорец 128 × 6 при 50 Hz: ускорение в g, включително земното притегляне, и жироскоп в rad/s. Сървърът извлича 56 характеристики, мащабира ги с параметрите от обучението и изчислява 30 вероятности.
+      </p>
+    </article>
+
+    <article class="card space-y-2">
+      <h2 class="text-lg font-semibold text-slate-900">3. Детекция на Unknown</h2>
+      <p class="text-sm text-slate-600">
+        Когато максималната вероятност е под калибрирания праг от валидационните данни, системата връща „Непознат“. Вероятността е оценка на модела, не гаранция за самоличност.
+      </p>
+    </article>
+
+    <article class="card space-y-2">
+      <h2 class="text-lg font-semibold text-slate-900">4. Подходяща употреба и ограничения</h2>
+      <p class="text-sm text-slate-600">
+        Моделът е обучен с телефон на кръста/ханша и не е валидиран за джоб, ръка, други устройства или темпо. Прототипът е демонстрационен; не го използвайте за самостоятелна защита, контрол на достъп или критични решения.
+      </p>
+    </article>
+  </div>
+
+  <div class="card space-y-3">
+    <h2 class="text-lg font-semibold text-slate-900">Модел и път на данните</h2>
+    <p class="text-sm text-slate-600">
+      ML пакетът сравнява три MLP архитектури и избира тази с най-висок validation macro-F1. Избраният модел и мащабиращите параметри се зареждат само на Flask сървъра от <code>ml/artifacts/</code>.
+    </p>
+    <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-center text-sm">
+      <div class="rounded border border-slate-200 bg-slate-50 p-3">128 × 6 сензорни отчета</div>
+      <div class="rounded border border-slate-200 bg-slate-50 p-3">56 характеристики + train scaler</div>
+      <div class="rounded border border-slate-200 bg-slate-50 p-3">MLP A: 256 → 128; B: 256 → 128 → 64; C: residual 128 × 2 → 64</div>
+      <div class="rounded border border-slate-200 bg-slate-50 p-3">30 softmax вероятности → праг „Непознат“</div>
+    </div>
+    <p class="text-xs text-slate-500">
+      Точната избрана архитектура и метриките се записват при реално обучение в <code>ml/artifacts/evaluation_metrics.json</code>; този изходен пакет не включва генериран модел.
+    </p>
+  </div>
+</section>
+{% endblock %}

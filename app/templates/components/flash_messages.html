@@ -1,0 +1,17 @@
+{% with messages = get_flashed_messages(with_categories=true) if get_flashed_messages is defined else [] %}
+  {% if messages %}
+    <div id="flash-container" class="space-y-2.5 mb-6" role="status" aria-live="polite">
+      {% for category, message in messages %}
+        {% set style_map = {
+          'error': 'bg-rose-50 border-rose-200 text-rose-800',
+          'danger': 'bg-rose-50 border-rose-200 text-rose-800',
+          'success': 'bg-emerald-50 border-emerald-200 text-emerald-800',
+          'warning': 'bg-amber-50 border-amber-200 text-amber-800'
+        } %}
+        <div class="border rounded-xl px-4 py-3 text-sm font-medium {{ style_map.get(category, 'bg-brand-50 border-brand-200 text-brand-900') }}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}

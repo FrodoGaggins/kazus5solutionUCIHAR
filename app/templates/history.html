@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<h1>История</h1><ul>{% for p in predictions %}<li>Запис #{{ p.recording_id }}: {{ 'Непознат' if p.is_unknown else p.predicted_person }} ({{ p.confidence }})</li>{% endfor %}</ul>{% endblock %}

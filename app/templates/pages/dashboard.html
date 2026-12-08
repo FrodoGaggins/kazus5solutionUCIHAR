@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Табло — GaitID{% endblock %}
+
+{% block content %}
+<section class="space-y-6" data-page="dashboard">
+  <div class="card flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-bold text-slate-900">
+        Добре дошли, {{ current_user.username if current_user is defined and current_user.username else 'потребител' }}
+      </h1>
+      <p class="text-sm text-slate-600 mt-1">
+        Стартирайте нов запис на походка или качете съществуващ CSV файл.
+      </p>
+    </div>
+    <div class="flex flex-col sm:flex-row gap-2.5">
+      <a href="{{ url_for('main.identify') }}" class="btn-primary text-center">
+        Нова идентификация
+      </a>
+      <a href="{{ url_for('main.identify') + '#csv-upload' }}" class="btn-secondary text-center">
+        Качи CSV запис
+      </a>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div class="card lg:col-span-2 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-semibold text-slate-900">Последни прогнози</h2>
+        {% if history_url %}
+          <a href="{{ history_url }}" class="text-sm font-medium text-brand-700 hover:underline">Пълна история</a>
+        {% endif %}
+      </div>
+
+      {% if recent_predictions is defined and recent_predictions %}
+        <div class="divide-y divide-slate-100">
+          {% for item in recent_predictions %}
+            <div class="py-3 flex items-center justify-between gap-3">
+              <div>
+                <p class="text-sm font-semibold text-slate-900">{{ item.label }}</p>
+                <p class="text-xs text-slate-500">{{ item.timestamp }}</p>
+              </div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-800">
+                {{ item.confidence }}
+              </span>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-5 text-center space-y-2">
+          <p class="text-sm font-medium text-slate-800">Все още няма записани прогнози.</p>
+          <p class="text-xs text-slate-500">Направете първия си запис на походка, за да видите резултат тук.</p>
+        </div>
+      {% endif %}
+    </div>
+
+    <aside class="card space-y-4">
+      <h2 class="text-lg font-semibold text-slate-900">Изисквания за записа</h2>
+      <ul class="text-sm text-slate-600 space-y-2 list-disc list-inside">
+        <li>Продължителност: <strong>2.56 секунди</strong> (~128 отчета при ~50 Hz).</li>
+        <li>Канали: акселерометър (X, Y, Z) и жироскоп (X, Y, Z).</li>
+        <li>Ходете равномерно със стабилно разположен телефон.</li>
+      </ul>
+      <div class="pt-2 border-t border-slate-100 flex flex-col gap-2">
+        <a href="{{ url_for('main.identify') }}" class="text-sm font-medium text-brand-700 hover:underline">
+          → Към страницата за идентификация
+        </a>
+        <a href="{{ url_for('main.about_model') }}" class="text-sm font-medium text-brand-700 hover:underline">
+          → За модела и ограниченията
+        </a>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}
+

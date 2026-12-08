@@ -1,0 +1,56 @@
+<div class="card space-y-4" data-component="csv-upload">
+  <div class="flex items-start justify-between gap-3">
+    <div>
+      <h3 class="text-base font-semibold text-slate-900">Качване на CSV запис</h3>
+      <p class="text-sm text-slate-600 mt-0.5">
+        CSV със заглавия total_acc_x/y/z и body_gyro_x/y/z. Стойностите трябва да са в g и rad/s, при около 50 Hz.
+      </p>
+    </div>
+  </div>
+
+  <label
+    for="csv-file-input"
+    class="flex flex-col items-center justify-center border-2 border-dashed border-slate-300 hover:border-brand-600 rounded-xl p-6 text-center cursor-pointer bg-slate-50/70 transition min-h-[120px]"
+  >
+    <span class="text-sm font-medium text-brand-700">Изберете .csv файл от устройството</span>
+    <span class="text-xs text-slate-500 mt-1">Поддържа се само формат .csv</span>
+    <input
+      id="csv-file-input"
+      name="csv_file"
+      type="file"
+      accept=".csv,text/csv"
+      class="sr-only"
+    />
+  </label>
+
+  <div id="csv-selected-meta" class="hidden rounded-xl bg-slate-50 border border-slate-200 p-3.5 flex items-center justify-between gap-3">
+    <div class="min-w-0">
+      <p id="csv-file-name" class="text-sm font-medium text-slate-900 truncate"></p>
+      <p id="csv-file-size" class="text-xs text-slate-500"></p>
+    </div>
+    <button
+      type="button"
+      id="csv-remove-btn"
+      class="btn-secondary text-xs shrink-0"
+    >
+      Премахни
+    </button>
+  </div>
+
+  <div id="csv-validation-error" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-4 py-3 text-sm text-rose-800" role="alert"></div>
+
+  <div id="csv-processing-status" class="hidden text-sm text-brand-700 font-medium">
+    Обработка и валидация на CSV файла...
+  </div>
+
+  <div class="flex justify-end">
+    <button
+      type="button"
+      id="csv-continue-btn"
+      class="btn-primary w-full sm:w-auto disabled:opacity-50 disabled:cursor-not-allowed"
+      disabled
+    >
+      Продължи с CSV файла
+    </button>
+  </div>
+</div>

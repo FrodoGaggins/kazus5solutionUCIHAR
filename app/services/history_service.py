@@ -1,0 +1,2 @@
+from app.repositories.prediction_repository import list_prediction_history_for_user
+def get_prediction_history(user_id: int): return list_prediction_history_for_user(user_id)

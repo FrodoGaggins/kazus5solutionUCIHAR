@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Идентификация по походка — GaitID{% endblock %}
+
+{% block content %}
+<section
+  class="space-y-6"
+  data-page="prediction"
+>
+  <div class="card space-y-2">
+    <h1 class="text-2xl font-bold text-slate-900">Идентификация на походка</h1>
+    <p class="text-sm text-slate-600">
+      Запишете 2.56 секунди ходене или качете CSV със същите шест канала и единици като набора за обучение.
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="card space-y-4">
+      <h2 class="text-lg font-semibold text-slate-900">Запис със сензори на смартфон</h2>
+      <p class="text-sm text-slate-600">
+        Дръжте телефона стабилно на кръста или ханша по време на нормално ходене. Данните се изпращат към сървъра за обработка.
+      </p>
+
+      <div id="sensor-status-banner" class="rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-sm text-slate-700">
+        Статус на сензорите: изчакване на разрешение или старт.
+      </div>
+
+      <div class="flex flex-wrap gap-2.5">
+        <button type="button" id="request-sensor-btn" class="btn-secondary">
+          Разреши сензорите
+        </button>
+        <button type="button" id="start-record-btn" class="btn-primary">
+          Започни запис (2.56 s)
+        </button>
+        <button type="button" id="retry-record-btn" class="btn-secondary hidden">
+          Запиши отново
+        </button>
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="flex justify-between text-xs text-slate-600">
+          <span id="record-phase-label">Готов за запис</span>
+          <span id="record-progress-text">0.00 / 2.56 s</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+          <div id="record-progress-bar" class="h-full bg-brand-600 w-0 transition-all duration-75"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="csv-upload">
+      {% include "components/file-upload.html" %}
+    </div>
+  </div>
+
+  <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+    <button type="button" id="run-example-btn" class="btn-secondary">
+      Пусни тестов пример
+    </button>
+    <p class="text-xs text-slate-500">
+      Контролен прозорец от набора UCI HAR. Проверява модела, не идентифицира текущия потребител.
+    </p>
+  </div>
+
+  <div id="prediction-result-container" class="card space-y-4" aria-live="polite">
+    <div class="flex items-center justify-between">
+      <h2 class="text-lg font-semibold text-slate-900">Резултат от идентификацията</h2>
+      <a href="{{ url_for('main.dashboard') }}" class="text-sm font-medium text-brand-700 hover:underline">
+        Обратно към таблото
+      </a>
+    </div>
+    <div id="result-content" class="text-sm text-slate-600">
+      Все още няма извършена прогноза.
+    </div>
+  </div>
+</section>
+{% endblock %}
+
