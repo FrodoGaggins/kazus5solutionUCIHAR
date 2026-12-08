@@ -1,0 +1,38 @@
+/* GaitID Front-End styles.
+   Tailwind utility classes are provided by the CDN in base.html.
+   Keep project-specific component styles here. */
+:root {
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+  --color-brand-900: #1e3a8a;
+}
+.card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.05);
+}
+.btn-primary, .btn-secondary, .nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border-radius: .75rem;
+  padding: .625rem 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease;
+}
+.btn-primary { background: var(--color-brand-600); color: #fff; }
+.btn-primary:hover { background: var(--color-brand-700); }
+.btn-secondary { background: #fff; color: #1e293b; border: 1px solid #cbd5e1; }
+.btn-secondary:hover, .nav-link:hover { background: #f8fafc; }
+.nav-link { color: #334155; padding-inline: .75rem; }
+.form-label { display: block; font-size: .875rem; font-weight: 500; color: #334155; margin-bottom: .25rem; }
+.form-input {
+  width: 100%; min-height: 44px; padding: .5rem .875rem;
+  border: 1px solid #cbd5e1; border-radius: .75rem; background: #fff;
+}
+.form-input:focus { outline: 2px solid var(--color-brand-600); outline-offset: 1px; }
+.field-error { color: #e11d48; font-size: .75rem; margin-top: .25rem; }
