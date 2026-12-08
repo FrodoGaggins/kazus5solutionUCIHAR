@@ -1,0 +1,4 @@
+architecture,expectation_before_training,validation_accuracy,validation_macro_f1,parameters,keras_file_size_kb,training_seconds,prediction_latency_ms,epochs_trained
+B,Batch normalization and dropout may improve generalization and stability.,0.9085365853658537,0.9056047626597705,58846,735.6650390625,21.66766752699914,96.32743584998025,66
+A,A compact shallow/wide baseline should learn useful nonlinear boundaries.,0.8917682926829268,0.8886113518231558,51358,629.0205078125,14.450043433000246,93.75899139995454,51
+C,Residual connections may help optimization in a deeper feature MLP.,0.8689024390243902,0.863759385202048,85598,1089.017578125,18.282738533000156,98.72648605005452,35

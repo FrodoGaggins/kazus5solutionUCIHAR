@@ -1,0 +1,48 @@
+{
+  "selected_architecture": "B",
+  "test_accuracy": 0.9002525252525253,
+  "test_macro_f1": 0.895786754829373,
+  "majority_vote_accuracy": 0.9351351351351351,
+  "naive_baseline_accuracy": 0.04040404040404041,
+  "unknown_threshold": 0.656501293182373,
+  "validation_architecture_comparison": [
+    {
+      "architecture": "B",
+      "expectation_before_training": "Batch normalization and dropout may improve generalization and stability.",
+      "validation_accuracy": 0.9085365853658537,
+      "validation_macro_f1": 0.9056047626597705,
+      "parameters": 58846,
+      "keras_file_size_kb": 735.6650390625,
+      "training_seconds": 21.66766752699914,
+      "prediction_latency_ms": 96.32743584998025,
+      "epochs_trained": 66
+    },
+    {
+      "architecture": "A",
+      "expectation_before_training": "A compact shallow/wide baseline should learn useful nonlinear boundaries.",
+      "validation_accuracy": 0.8917682926829268,
+      "validation_macro_f1": 0.8886113518231558,
+      "parameters": 51358,
+      "keras_file_size_kb": 629.0205078125,
+      "training_seconds": 14.450043433000246,
+      "prediction_latency_ms": 93.75899139995454,
+      "epochs_trained": 51
+    },
+    {
+      "architecture": "C",
+      "expectation_before_training": "Residual connections may help optimization in a deeper feature MLP.",
+      "validation_accuracy": 0.8689024390243902,
+      "validation_macro_f1": 0.863759385202048,
+      "parameters": 85598,
+      "keras_file_size_kb": 1089.017578125,
+      "training_seconds": 18.282738533000156,
+      "prediction_latency_ms": 98.72648605005452,
+      "epochs_trained": 35
+    }
+  ],
+  "split_sizes": {
+    "train": 3224,
+    "validation": 656,
+    "test": 792
+  }
+}
